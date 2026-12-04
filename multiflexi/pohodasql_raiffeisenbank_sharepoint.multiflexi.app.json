@@ -510,6 +510,14 @@
     }
   ],
   "exitCodes": {
+    "75": {
+      "description": {
+        "en": "Temporary failure - job blocked because a required credential is unavailable",
+        "cs": "Dočasné selhání - úloha byla zablokována, protože požadovaná identita není k dispozici"
+      },
+      "severity": "warning",
+      "retry": true
+    },
     "0": {
       "description": {
         "en": "Success",
