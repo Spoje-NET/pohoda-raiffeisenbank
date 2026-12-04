@@ -189,6 +189,10 @@ if (!$certValid) {
         $uploadXmlToSharepoint = Shared::cfg('SHAREPOINT_UPLOAD_XML', 'true') !== 'false';
         $xmlOffice365Path = Shared::cfg('OFFICE365_PATH_XML', '') ?: Shared::cfg('OFFICE365_PATH');
 
+        if ($uploadXmlToSharepoint && rtrim((string) $xmlOffice365Path, '/') === rtrim((string) Shared::cfg('OFFICE365_PATH'), '/')) {
+            $engine->addStatusMessage(_('OFFICE365_PATH_XML is not set (or equals OFFICE365_PATH): XML statements will be stored in the same SharePoint folder as the PDFs'), 'warning');
+        }
+
         if (Shared::cfg('OFFICE365_USERNAME', false) && Shared::cfg('OFFICE365_PASSWORD', false)) {
             // Legacy user credential flow, untouched by the ACS retirement -
             // still goes through classic SharePoint REST (_api/web/...).

@@ -510,6 +510,14 @@
     }
   ],
   "exitCodes": {
+    "75": {
+      "description": {
+        "en": "Temporary failure - job blocked because a required credential is unavailable",
+        "cs": "Dočasné selhání - úloha byla zablokována, protože požadovaná identita není k dispozici"
+      },
+      "severity": "warning",
+      "retry": true
+    },
     "0": {
       "description": {
         "en": "Success",
@@ -546,6 +554,22 @@
       "description": {
         "en": "Failed to attach SharePoint URL to Pohoda bank record via SQL",
         "cs": "Nepodařilo se připojit odkaz SharePoint k záznamu banky v Pohodě přes SQL"
+      },
+      "severity": "error",
+      "retry": true
+    },
+    "5": {
+      "description": {
+        "en": "No PDF statements obtained from the bank",
+        "cs": "Banka nevydala žádné PDF výpisy"
+      },
+      "severity": "error",
+      "retry": true
+    },
+    "6": {
+      "description": {
+        "en": "No XML statements obtained from the bank (nothing to import into Pohoda)",
+        "cs": "Banka nevydala žádné XML výpisy (není co importovat do Pohody)"
       },
       "severity": "error",
       "retry": true
