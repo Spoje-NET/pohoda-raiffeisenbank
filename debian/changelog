@@ -1,3 +1,12 @@
+pohoda-raiffeisenbank (1.9.2) noble; urgency=medium
+
+  * pohoda-sharepoint-link-fixer now requires POHODA_BANK_IDS and refuses
+    to run without it. An empty value made it attach one account's PDF
+    statement to the bank records of all accounts in the Pohoda company.
+  * The POHODA_BANK_IDS field of the MultiFlexi application is now required.
+
+ -- Vítězslav Dvořák <vitezslav.dvorak@spojenet.cz>  Thu, 17 Dec 2026 01:17:11 +0100
+
 pohoda-raiffeisenbank (1.9.1) noble; urgency=medium
 
   * Report mServer HTTP-level failures (e.g. 403 Forbidden with an empty

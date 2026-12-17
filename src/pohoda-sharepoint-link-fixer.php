@@ -36,6 +36,9 @@ Shared::init(
     [
         'OFFICE365_TENANT', 'OFFICE365_PATH', 'OFFICE365_SITE',
         'ACCOUNT_NUMBER',
+        // Mandatory: without it the statement of this account would be attached
+        // to the records of every bank account of the Pohoda company.
+        'POHODA_BANK_IDS',
         'DB_CONNECTION', 'DB_HOST', 'DB_PORT',
         'DB_DATABASE', 'DB_USERNAME', 'DB_PASSWORD',
     ],
@@ -282,12 +285,15 @@ try {
         ->where('BV.Datum >= ?', $since->format('Y-m-d H:i:s'))
         ->where('BV.Datum <= ?', $until->format('Y-m-d H:i:s'));
 
-    if (Shared::cfg('POHODA_BANK_IDS', false)) {
-        $bankIds = array_map('trim', explode(',', Shared::cfg('POHODA_BANK_IDS')));
-        $query = $query
-            ->join('sUcet ON BV.RefUcet = sUcet.ID')
-            ->where('sUcet.IDS', $bankIds);
+    $bankIds = array_values(array_filter(array_map('trim', explode(',', (string) Shared::cfg('POHODA_BANK_IDS')))));
+
+    if (empty($bankIds)) {
+        throw new \InvalidArgumentException('POHODA_BANK_IDS contains no bank account abbreviation');
     }
+
+    $query = $query
+        ->join('sUcet ON BV.RefUcet = sUcet.ID')
+        ->where('sUcet.IDS', $bankIds);
 
     $bankRecords = $query->fetchAll();
 
