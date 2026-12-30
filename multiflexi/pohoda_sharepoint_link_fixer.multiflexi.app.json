@@ -45,11 +45,11 @@
     "POHODA_BANK_IDS": {
       "type": "text",
       "description": {
-        "en": "Pohoda bank account abbreviation (sUcet.IDS, e.g. RB). When set, only records for this bank are processed.",
-        "cs": "Zkratka bankovního účtu v Pohodě (sUcet.IDS, např. RB). Pokud je zadáno, zpracují se pouze záznamy této banky."
+        "en": "Pohoda bank account abbreviation (sUcet.IDS, e.g. RB). Required: only records of this bank account are processed.",
+        "cs": "Zkratka bankovního účtu v Pohodě (sUcet.IDS, např. RB). Povinné: zpracují se pouze záznamy tohoto účtu."
       },
       "defval": "",
-      "required": false,
+      "required": true,
       "category": "Other"
     },
     "IMPORT_SCOPE": {

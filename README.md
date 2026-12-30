@@ -323,7 +323,7 @@ Use when records were imported without the SharePoint URL attachment, or when an
 Executes the following pipeline in order:
 
 1. List PDF statement files in SharePoint for the configured period, filtered by `ACCOUNT_NUMBER`
-2. Query Pohoda MSSQL for bank records (`BV`) in the period **together with their current URL attachment**, filtered by `POHODA_BANK_IDS` when set
+2. Query Pohoda MSSQL for bank records (`BV`) in the period **together with their current URL attachment**, filtered by `POHODA_BANK_IDS` (required)
 3. For each record decide and (when applying) perform:
    * **missing** link → attach the account's statement PDF (`fixed`)
    * link pointing to **another account**, or pointing to the right file but in the **stale URL format** (see below) → repoint to the current link (`corrected`, with `reason` set to `wrong_account` or `format_upgrade`), or remove it when no correct PDF exists (`removed`)
@@ -344,7 +344,7 @@ Login/Password flow, which has no permanent-link concept.
 
 **Date range** is resolved by `IMPORT_SCOPE` (default: `last_month`). `DATE_FROM` / `DATE_TO` override `IMPORT_SCOPE` when explicitly set.
 
-**Multi-bank behaviour**: When `POHODA_BANK_IDS` is set (e.g. `RB`), only records belonging to that bank account are processed. Because one Pohoda company can hold several bank accounts, run the tool once per account (each with its own `ACCOUNT_NUMBER` + `POHODA_BANK_IDS` + SharePoint folder). SharePoint files and existing links are matched by `ACCOUNT_NUMBER` embedded in the filename to detect and prevent cross-account attachment.
+**Multi-bank behaviour**: `POHODA_BANK_IDS` (e.g. `RB`) is required; only records belonging to that bank account are processed and the tool refuses to run without it. Because one Pohoda company can hold several bank accounts, run the tool once per account (each with its own `ACCOUNT_NUMBER` + `POHODA_BANK_IDS` + SharePoint folder). SharePoint files and existing links are matched by `ACCOUNT_NUMBER` embedded in the filename to detect and prevent cross-account attachment.
 
 Example JSON report (account numbers below are fictional):
 
