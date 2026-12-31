@@ -204,7 +204,7 @@ class Statementor extends PohodaBankClient
 
                 $transactionId = PohodaBankClient::intNote2TransactionId($this->getDataValue('intNote'));
 
-                $this->setDataValue('statementNumber', ['statementNumber' => sprintf('%03d/%d', (int) $statementNumber, (int) $statementCreated->format('Y'))]);
+                $this->setDataValue('statementNumber', ['statementNumber' => self::statementNumberLabel((int) $statementNumber, $paymentDate)]);
                 //                $this->setDataValue('account', current((array) $entry->NtryRef));
                 //                $this->setDataValue('vypisCisDokl', $statementXML->BkToCstmrStmt->Stmt->Id);
                 //                $this->setDataValue('cisSouhrnne', $statementXML->BkToCstmrStmt->Stmt->LglSeqNb);
@@ -254,6 +254,17 @@ class Statementor extends PohodaBankClient
         }
 
         return $inserted;
+    }
+
+    /**
+     * Statement number as written to Pohoda, e.g. 365/2026.
+     *
+     * The year is the one of the statement period. The bank creates the statement
+     * for December 31 in January, so the creation date gives the wrong year.
+     */
+    public static function statementNumberLabel(int $number, \DateTimeInterface $periodEnd): string
+    {
+        return sprintf('%03d/%d', $number, (int) $periodEnd->format('Y'));
     }
 
     /**
