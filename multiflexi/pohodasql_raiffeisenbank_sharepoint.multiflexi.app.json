@@ -131,6 +131,26 @@
       "required": true,
       "category": "API"
     },
+    "POHODA_SECONDARY_USERNAME": {
+      "type": "string",
+      "description": {
+        "en": "Pohoda mServer user writing movements from the previous year",
+        "cs": "Uživatel mServeru pro zápis pohybů z předchozího roku (prosinec zpracovaný v lednu)"
+      },
+      "defval": "",
+      "required": false,
+      "category": "API"
+    },
+    "POHODA_SECONDARY_PASSWORD": {
+      "type": "password",
+      "description": {
+        "en": "Password of the user writing movements from the previous year",
+        "cs": "Heslo uživatele pro zápis pohybů z předchozího roku"
+      },
+      "defval": "",
+      "required": false,
+      "category": "Security"
+    },
     "POHODA_COMPRESS": {
       "type": "bool",
       "description": {

@@ -1,3 +1,11 @@
+pohoda-raiffeisenbank (1.9.3) noble; urgency=medium
+
+  * Movements from a previous year (December data processed in January) are
+    written by POHODA_SECONDARY_USERNAME / POHODA_SECONDARY_PASSWORD. Without
+    them the primary user is used and a warning is logged.
+
+ -- Vítězslav Dvořák <vitezslav.dvorak@spojenet.cz>  Thu, 31 Dec 2026 19:30:00 +0100
+
 pohoda-raiffeisenbank (1.9.2) noble; urgency=medium
 
   * pohoda-sharepoint-link-fixer now requires POHODA_BANK_IDS and refuses

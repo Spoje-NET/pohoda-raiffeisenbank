@@ -60,6 +60,12 @@ abstract class PohodaBankClient extends \mServer\Bank
     private int $exitCode = 0;
 
     /**
+     * @var null|array{0: string, 1: string} user and password the client was set up with
+     */
+    private ?array $primaryCredentials = null;
+    private bool $secondaryMissingReported = false;
+
+    /**
      * Transaction Handler.
      *
      * @param string                $bankAccount Account Number
@@ -319,6 +325,42 @@ abstract class PohodaBankClient extends \mServer\Bank
     }
 
     /**
+     * Choose the mServer user according to the date of the movement being written.
+     *
+     * Movements from a previous year (December data processed in January) have to
+     * be written by POHODA_SECONDARY_USERNAME, all others by the primary user.
+     *
+     * @param string $date        movement date, starting with the four digit year
+     * @param ?int   $currentYear defaults to this year
+     */
+    public function useCredentialsForDate(string $date, ?int $currentYear = null): void
+    {
+        $this->primaryCredentials ??= [(string) $this->user, (string) $this->password];
+        [$user, $password] = $this->primaryCredentials;
+        $year = (int) substr($date, 0, 4);
+
+        if ($year > 0 && $year < ($currentYear ?? (int) date('Y'))) {
+            $secondaryUser = (string) Shared::cfg('POHODA_SECONDARY_USERNAME', '');
+            $secondaryPassword = (string) Shared::cfg('POHODA_SECONDARY_PASSWORD', '');
+
+            if ($secondaryUser !== '' && $secondaryPassword !== '') {
+                if ($this->user !== $secondaryUser) {
+                    $this->addStatusMessage(sprintf('Movements from %d are written by the secondary Pohoda user %s', $year, $secondaryUser), 'info');
+                }
+
+                [$user, $password] = [$secondaryUser, $secondaryPassword];
+            } elseif (!$this->secondaryMissingReported) {
+                $this->secondaryMissingReported = true;
+                $this->addStatusMessage(sprintf('Movement from %d, but POHODA_SECONDARY_USERNAME or POHODA_SECONDARY_PASSWORD is not set. Using the primary user %s', $year, $user), 'warning');
+            }
+        }
+
+        $this->user = $user;
+        $this->password = $password;
+        $this->setAuth();
+    }
+
+    /**
      * Is Record with current remoteNumber already present in Pohoda ?
      *
      * @param mixed $transactionId
@@ -327,7 +369,8 @@ abstract class PohodaBankClient extends \mServer\Bank
     {
         // Always create only one filter condition for the current transactionId
 
-        $checker = new \mServer\Bank();
+        // The checker has to be the same user the record is going to be written by.
+        $checker = new \mServer\Bank(null, ['user' => $this->user, 'password' => $this->password]);
         $checker->userAgent(Shared::AppName().'-'.Shared::AppVersion().' '.$this->userAgent());
         $checker->defaultHttpHeaders['STW-Application'] = Shared::AppName().' '.Shared::AppVersion();
 

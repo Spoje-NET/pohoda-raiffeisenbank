@@ -209,6 +209,8 @@ class Statementor extends PohodaBankClient
                 //                $this->setDataValue('vypisCisDokl', $statementXML->BkToCstmrStmt->Stmt->Id);
                 //                $this->setDataValue('cisSouhrnne', $statementXML->BkToCstmrStmt->Stmt->LglSeqNb);
 
+                $this->useCredentialsForDate((string) $this->getDataValue('datePayment'));
+
                 try {
                     if ($this->currency === 'CZK') {
                         $amount = current($this->getDataValue('homeCurrency'));

@@ -96,6 +96,7 @@ class Transactor extends PohodaBankClient
         foreach ($allTransactions as $transaction) {
             // $this->dataReset();
             $this->takeTransactionData($transaction);
+            $this->useCredentialsForDate((string) $this->getDataValue('datePayment'));
 
             if ($this->insertTransactionToPohoda()) {
                 ++$success;
