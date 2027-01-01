@@ -470,6 +470,15 @@
       "required": false,
       "category": "Other"
     },
+    "RBAPI_RATE_LIMIT_LOCK_DIR": {
+      "type": "string",
+      "description": {
+        "en": "Directory for API rate limit lock files",
+        "cs": "Složka pro zamykací soubory limitů API"
+      },
+      "defval": "{MULTIFLEXI_TMP}",
+      "required": false
+    },
     "RBAPI_RATE_LIMIT_JSON_FILE": {
       "type": "string",
       "description": {
